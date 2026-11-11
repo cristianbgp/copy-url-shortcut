@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Copy URL Shortcut — Keep the flow</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #f6f6f4;
+        color: #202020;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page { max-width: 1280px; margin: 0 auto; padding: 62px 72px 42px; }
+      header, .brand, footer { display: flex; align-items: center; }
+      header { justify-content: space-between; }
+      .brand { gap: 11px; font-size: 16px; font-weight: 600; letter-spacing: -.4px; }
+      .brand img { width: 34px; height: 34px; }
+      .header-note { font-size: 12px; color: #777; }
+      main { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 80px; margin: 101px 0 88px; }
+      .eyebrow { margin: 0 0 22px; color: #737373; font-size: 10px; font-weight: 600; letter-spacing: 2.1px; }
+      h1 { margin: 0; font-size: clamp(54px, 5.65vw, 73px); line-height: 1.045; letter-spacing: -4.2px; font-weight: 600; }
+      .intro { margin: 24px 0 29px; color: #777; font-size: 17px; line-height: 1.65; letter-spacing: -.2px; }
+      .shortcut { display: flex; align-items: center; gap: 9px; }
+      kbd {
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 55px;
+        border: 1px solid #dededb;
+        border-bottom-width: 3px;
+        border-radius: 11px;
+        background: #fff;
+        box-shadow: 0 2px 3px #00000004;
+        font: 400 26px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      kbd:last-child { font-size: 22px; }
+      .key-plus { color: #aaa; font-size: 15px; padding: 0 1px; }
+      .platforms { margin: 13px 0 0; color: #888; font-size: 11px; }
+      .workspace { margin-top: 12px; }
+      .note {
+        border: 1px solid #e1e1de;
+        border-radius: 19px;
+        background: #fff;
+        box-shadow: 0 4px 8px #00000002, 0 18px 50px #00000005;
+        overflow: hidden;
+      }
+      .note-heading { display: flex; align-items: center; gap: 8px; padding: 18px 23px; border-bottom: 1px solid #efefed; font-size: 11px; color: #8b8b87; }
+      .note-heading svg { width: 13px; height: 13px; }
+      .note-body { padding: 27px 25px 25px; }
+      .note-date { margin: 0 0 13px; font-size: 10px; color: #a3a39e; }
+      h2 { margin: 0 0 17px; font-size: 21px; font-weight: 550; letter-spacing: -.7px; }
+      .note-copy { margin: 0 0 22px; font-size: 13px; line-height: 1.75; color: #85857f; }
+      label { display: block; margin-bottom: 8px; color: #777; font-size: 10px; }
+      input { display: block; width: 100%; border: 1px solid #e5e5e2; border-radius: 8px; background: #fafaf8; padding: 11px 12px; color: #4b4b47; font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; outline-offset: 3px; }
+      input:focus { outline: 2px solid #d0d0cb; }
+      input::selection { background: #deded8; color: #202020; }
+      .url-example { margin: 18px 2px 0; padding: 14px 0 0; }
+      .url-label { display: block; margin-bottom: 9px; color: #a0a09a; font-size: 9px; font-weight: 600; letter-spacing: 1.2px; }
+      .url-example code { display: block; color: #787872; font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+      .url-example strong { font-weight: 500; color: #30302d; }
+      footer { justify-content: space-between; border-top: 1px solid #dededa; padding-top: 23px; color: #8d8d86; font-size: 10px; }
+      .benefits { display: flex; gap: 25px; }
+      .benefits span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 7px 2px 0; background: #94948c; border-radius: 50%; }
+      .footer-note { color: #a1a19a; }
+      @media (max-width: 760px) {
+        .page { padding: 70px 28px 30px; }
+        main { grid-template-columns: 1fr; gap: 40px; margin: 65px 0 45px; }
+        h1 { letter-spacing: -3px; }
+        .header-note, .footer-note { display: none; }
+        .workspace { max-width: 430px; }
+        .url-example code { white-space: normal; overflow-wrap: anywhere; }
+        .benefits { flex-wrap: wrap; gap: 15px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="brand"><img src="/extension-icon.png" alt="">Copy URL Shortcut</div>
+        <span class="header-note">A small extension for Chrome.</span>
+      </header>
+      <main>
+        <section>
+          <p class="eyebrow">THE WHOLE LINK. ONE SHORTCUT.</p>
+          <h1>Copy the link.<br>Keep the flow.</h1>
+          <p class="intro">The full URL, right where you need it.<br>No trip to the address bar.</p>
+          <div class="shortcut" aria-label="Command, Shift, C">
+            <kbd>⌘</kbd><span class="key-plus" aria-hidden="true">+</span><kbd>⇧</kbd><span class="key-plus" aria-hidden="true">+</span><kbd>C</kbd>
+          </div>
+          <p class="platforms">Command + Shift + C on Mac · Ctrl + Shift + C on Windows & Linux</p>
+        </section>
+        <section class="workspace" aria-label="A writing example">
+          <div class="note">
+            <div class="note-heading">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M4 2.5h5l3 3v8H4zM9 2.5v3h3M6 8h4M6 10.5h3"/></svg>
+              A page worth coming back to
+            </div>
+            <div class="note-body">
+              <p class="note-date">A LITTLE SPACE TO THINK</p>
+              <h2>Stay with your next idea.</h2>
+              <p class="note-copy">Keep your place. Copy the address.<br>Carry on with what you were doing.</p>
+              <label for="draft">Your draft</label>
+              <input id="draft" aria-label="Keep typing" value="A thought worth coming back to.">
+            </div>
+          </div>
+          <div class="url-example">
+            <span class="url-label">EXAMPLE URL · EVERY PART INCLUDED</span>
+            <code>example.com/notes<strong>?view=all#ideas</strong></code>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div class="benefits"><span>Complete URLs</span><span>No tracking</span><span>No account</span></div>
+        <span class="footer-note">Demo page · Actual extension confirmation</span>
+      </footer>
+    </div>
+  </body>
+</html>

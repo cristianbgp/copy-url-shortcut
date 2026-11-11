@@ -1,0 +1,23 @@
+{
+  "name": "copy-url-shortcut",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An Arc-inspired shortcut to copy the complete current URL in Chrome.",
+  "license": "MIT",
+  "keywords": ["chrome-extension", "copy-url", "keyboard-shortcut", "manifest-v3"],
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "check": "node scripts/check.mjs",
+    "package": "node scripts/package.mjs",
+    "screenshots:store": "node tests/browser.mjs --store-screenshot"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.65.0"
+  }
+}

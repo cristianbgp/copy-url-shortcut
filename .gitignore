@@ -1,0 +1,16 @@
+node_modules/
+work/
+dist/
+docs/superpowers/
+.DS_Store
+*.zip
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crx
+coverage/
+test-results/
+playwright-report/
+*.log
